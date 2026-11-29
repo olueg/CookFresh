@@ -21,4 +21,7 @@ struct Constants {
     static let learnMoreBottomPadding: CGFloat = 40.0
     
     static let cornerRadius: CGFloat = 10.0
+    
+    static let recipeImagePadding: CGFloat = 14.0
+    static let recipeImageHeight: CGFloat = 150.0
 }

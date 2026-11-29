@@ -6,15 +6,51 @@
 //
 
 import SwiftUI
+import MarkdownUI
 
 struct RecipeDetailView: View {
+    @Environment(AppData.self) private var appData
     let recipe: Recipe
     var body: some View {
-        Text(recipe.title)
+        ScrollView(.vertical) {
+            VStack(alignment: .leading, spacing: Constants.recipeImagePadding) {
+                Image(decorative: "cook")
+                    .resizable()
+                    .aspectRatio(contentMode: .fill)
+                    .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
+                    .backgroundExtensionEffect()
+            }
+            .frame(height: Constants.recipeImageHeight)
+            VStack(alignment: .leading) {
+                Markdown{
+    """
+    ## Using a Markdown Content Builder
+    Use Markdown strings or an expressive domain-specific language
+    to build the content.
+    """
+    Heading(.level2) {
+      "Try MarkdownUI"
+    }
+    Paragraph {
+      Strong("MarkdownUI")
+      " is a native Markdown renderer for SwiftUI"
+      " compatible with the "
+      InlineLink(
+        "GitHub Flavored Markdown Spec",
+        destination: URL(string: "https://github.github.com/gfm/")!
+      )
+      "."
+    }
+  }
+            }
+                
+            
+        }
     }
 }
 
 #Preview {
+    @Previewable @State var appData = AppData()
     let sampleRecipe = Recipe(
         title: "Gänsebraten",
         category: RecipeCategory.mainCourse,
@@ -22,4 +58,5 @@ struct RecipeDetailView: View {
         prepTimeMinutes: 15
     )
     RecipeDetailView(recipe: sampleRecipe)
+        .environment(appData)
 }
