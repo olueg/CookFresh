@@ -12,12 +12,13 @@ import SwiftData
 
 struct CookFreshsSplitView: View {
     @Environment(\.modelContext) private var modelContext
-    
+    @Environment(AppData.self) private var appData
     @State private var preferredColumn: NavigationSplitViewColumn = .detail
     // Dummy var
     @State private var search: String = ""
     @State private var isPresented: Bool = true
     var body: some View {
+        @Bindable var appData = appData
         NavigationSplitView( preferredCompactColumn: $preferredColumn) {
             List {
                 Section {
@@ -36,6 +37,12 @@ struct CookFreshsSplitView: View {
 
             
         } detail: {
+            NavigationStack( path: $appData.path) {
+                NavigationOptions.recipes.viewForPage()
+            }
+            .navigationDestination(for: Recipe.self) { recipe in
+                RecipeDetailView(recipe: recipe)
+            }
             
         }
         // Die globale suche, das System positioniert die Such-Leiste automatisch

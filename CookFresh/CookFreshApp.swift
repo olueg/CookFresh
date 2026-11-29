@@ -10,6 +10,7 @@ import SwiftData
 
 @main
 struct CookFreshApp: App {
+    @State private var appData = AppData()
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             ChatMessage.self, ChatSession.self, GeminiServiceModel.self, MemoryEntry.self, Recipe.self,
@@ -26,6 +27,7 @@ struct CookFreshApp: App {
     var body: some Scene {
         WindowGroup {
             CookFreshsSplitView()
+                .environment(appData)
         }
         .modelContainer(sharedModelContainer)
         .commands {
