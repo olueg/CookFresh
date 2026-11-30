@@ -19,4 +19,6 @@ class AppData {
     
     
     var path: NavigationPath = NavigationPath()
+    
+
 }

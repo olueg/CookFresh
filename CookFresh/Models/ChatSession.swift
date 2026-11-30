@@ -17,8 +17,12 @@ final class ChatSession {
     @Relationship(deleteRule: .cascade, inverse: \ChatMessage.session)
     var messages: [ChatMessage] = []
 
-    init(title: String? = nil, createdAt: Date? = nil) {
+    // Verknüpfung zum Recept (nil == allgemeine Session)
+    var recipe: Recipe?
+    
+    init(title: String? = nil, createdAt: Date? = nil, recipe: Recipe? = nil) {
         self.title = title
         self.createdAt = createdAt
+        self.recipe = recipe
     }
 }

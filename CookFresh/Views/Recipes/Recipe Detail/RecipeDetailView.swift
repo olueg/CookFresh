@@ -10,7 +10,9 @@ import MarkdownUI
 
 struct RecipeDetailView: View {
     @Environment(AppData.self) private var appData
+    @State private var isPresented: Bool = true
     let recipe: Recipe
+
     var body: some View {
         ScrollView(.vertical) {
             VStack(alignment: .leading, spacing: Constants.recipeImagePadding) {
@@ -21,30 +23,39 @@ struct RecipeDetailView: View {
                     .backgroundExtensionEffect()
             }
             .frame(height: Constants.recipeImageHeight)
+
             VStack(alignment: .leading) {
-                Markdown{
-    """
-    ## Using a Markdown Content Builder
-    Use Markdown strings or an expressive domain-specific language
-    to build the content.
-    """
-    Heading(.level2) {
-      "Try MarkdownUI"
-    }
-    Paragraph {
-      Strong("MarkdownUI")
-      " is a native Markdown renderer for SwiftUI"
-      " compatible with the "
-      InlineLink(
-        "GitHub Flavored Markdown Spec",
-        destination: URL(string: "https://github.github.com/gfm/")!
-      )
-      "."
-    }
-  }
+                Markdown {
+                    """
+                    ## Using a Markdown Content Builder
+                    Use Markdown strings or an expressive domain-specific language
+                    to build the content.
+                    """
+                    Heading(.level2) {
+                        recipe.title
+                    }
+                    Paragraph {
+                        Strong("MarkdownUI")
+                        " is a native Markdown renderer for SwiftUI"
+                        " compatible with the "
+                        InlineLink(
+                            "GitHub Flavored Markdown Spec",
+                            destination: URL(string: "https://github.github.com/gfm/")!
+                        )
+                        "."
+                    }
+                }
             }
-                
-            
+        }
+        .inspector(isPresented: $isPresented) {
+            // Chat-Inspector (Platzhalter)
+        }
+        .toolbar {
+            ToolbarItem {
+                Button("Info", systemImage: "info") {
+                    isPresented.toggle()
+                }
+            }
         }
     }
 }
