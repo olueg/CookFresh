@@ -7,10 +7,14 @@
 
 import SwiftUI
 import MarkdownUI
+import SwiftData
 
 struct RecipeDetailView: View {
     @Environment(AppData.self) private var appData
+    @Environment(\.modelContext) var modelContext
+    
     @State private var isPresented: Bool = true
+    @State private var recipeSession: ChatSession?
     let recipe: Recipe
 
     var body: some View {
@@ -48,8 +52,13 @@ struct RecipeDetailView: View {
             }
         }
         .inspector(isPresented: $isPresented) {
-            // Chat-Inspector (Platzhalter)
+            if let session = recipeSession {
+                ChatView(selectedSession: .constant(session))
+            } else {
+                Text("Keine Session")
+            }
         }
+        .inspectorColumnWidth(min: 200, ideal: 300, max: 400)
         .toolbar {
             ToolbarItem {
                 Button("Info", systemImage: "info") {
@@ -57,6 +66,22 @@ struct RecipeDetailView: View {
                 }
             }
         }
+        .onAppear {
+            recipeSession = session(for: recipe, in: modelContext)
+        }
+    }
+    func session(for recipe: Recipe, in context: ModelContext) -> ChatSession {
+        let recipeID = recipe.id
+        let descriptor = FetchDescriptor<ChatSession>(
+            predicate: #Predicate { $0.recipe?.id == recipeID }
+        )
+        if let existing = try? context.fetch(descriptor).first {
+            return existing
+        }
+        let newSession = ChatSession(title: recipe.title, createdAt: Date(), recipe: recipe)
+        context.insert(newSession)
+        try? context.save()
+        return newSession
     }
 }
 
