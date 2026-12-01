@@ -45,6 +45,21 @@ struct CookFreshsSplitView: View {
             }
             
         }
+        .inspector(isPresented: $appData.isPresented) {
+            if appData.recipeSession != nil {
+                ChatView()
+                    .inspectorColumnWidth(min: 200, ideal: 400, max: 700)
+            } else {
+                Text("Keine Session")
+            }
+        }
+        .toolbar {
+            ToolbarItem {
+                Button("Info", systemImage: "info") {
+                    appData.isPresented.toggle()
+                }
+            }
+        }
         // Die globale suche, das System positioniert die Such-Leiste automatisch
         // in den conten views
         .searchable(text: $search, prompt: "Search")

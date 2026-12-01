@@ -16,7 +16,8 @@ import SwiftUI
 @Observable @MainActor
 class AppData {
     
-    
+    var recipeSession: ChatSession? = nil
+    var isPresented: Bool = true
     
     var path: NavigationPath = NavigationPath()
     

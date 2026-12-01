@@ -51,23 +51,8 @@ struct RecipeDetailView: View {
                 }
             }
         }
-        .inspector(isPresented: $isPresented) {
-            if let session = recipeSession {
-                ChatView(selectedSession: .constant(session))
-            } else {
-                Text("Keine Session")
-            }
-        }
-        .inspectorColumnWidth(min: 200, ideal: 300, max: 400)
-        .toolbar {
-            ToolbarItem {
-                Button("Info", systemImage: "info") {
-                    isPresented.toggle()
-                }
-            }
-        }
         .onAppear {
-            recipeSession = session(for: recipe, in: modelContext)
+            appData.recipeSession = session(for: recipe, in: modelContext)
         }
     }
     func session(for recipe: Recipe, in context: ModelContext) -> ChatSession {

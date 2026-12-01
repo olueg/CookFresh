@@ -11,7 +11,8 @@ public import Combine
 
 
 struct ChatView: View {
-    @Binding var selectedSession: ChatSession?
+    @Environment(AppData.self) private var appData
+  //  @Binding var selectedSession: ChatSession?
     @Environment(\.modelContext) private var modelContext
 
     @State private var input: String = ""
@@ -30,7 +31,7 @@ struct ChatView: View {
     var body: some View {
         
         VStack(spacing: 0) {
-            if selectedSession == nil {
+            if appData.recipeSession == nil {
                 VStack {
                     Spacer()
                     Text("Wähle oder erstelle eine Session")
@@ -42,7 +43,7 @@ struct ChatView: View {
                 ScrollViewReader{ proxy in
                     ScrollView {
                         LazyVStack(spacing: 8) {
-                            ForEach(selectedSession?.messages ?? []) { message in
+                            ForEach(appData.recipeSession?.messages ?? []) { message in
                                 MessageBubble(message: message)
                             }
                             // Unsichtbarer Anker am Ende des ScrollView
@@ -53,7 +54,7 @@ struct ChatView: View {
                         .padding()
                     }
                     // WICHTIG: Wir triggern auf beides: Anzahl Nachrichten ODER Generierungs-Status
-                    .onChange(of: selectedSession?.messages.count) {
+                    .onChange(of: appData.recipeSession?.messages.count) {
                         proxy.scrollTo("bottom", anchor: .bottom)
                     }
                     .onChange(of: isGenerating) {
@@ -62,7 +63,7 @@ struct ChatView: View {
                         }
                     }
                     // Falls das während des Streamings noch stockt, füge das hier hinzu:
-                    .onChange(of: selectedSession?.messages.last?.content) {
+                    .onChange(of: appData.recipeSession?.messages.last?.content) {
                         if isGenerating {
                             proxy.scrollTo("bottom", anchor: .bottom)
                         }
@@ -139,13 +140,13 @@ struct ChatView: View {
         guard !input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
 
         // Ensure a session exists
-        if selectedSession == nil {
+        if appData.recipeSession == nil {
             let newSession = ChatSession(title: "New Chat", createdAt: Date())
             modelContext.insert(newSession)
             try? modelContext.save()
-            selectedSession = newSession
+            appData.recipeSession = newSession
         }
-        guard let session = selectedSession else { return }
+        guard let session = appData.recipeSession else { return }
 
         isGenerating = true
         gernerationStart = Date()
@@ -214,7 +215,7 @@ struct ChatView: View {
 
 #Preview {
     @Previewable @State var selectedSession: ChatSession? = nil
-    ChatView(selectedSession: $selectedSession)
+    ChatView()
         .modelContainer(for: ChatSession.self, inMemory: true)
 }
 
