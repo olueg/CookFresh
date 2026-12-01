@@ -27,6 +27,7 @@ xcodebuild -project CookFresh.xcodeproj -scheme CookFresh -destination 'platform
 - Explain every change and its rationale before applying it.
 - Commit messages must be detailed and written in German.
 - Keep AGENTS.md up to date with project changes.
+- `struktur.md` is the living project-structure document; maintain and extend it automatically as the architecture evolves.
 - Nur Code erklären, keine Code-Änderungen vornehmen – der Nutzer schreibt den Code selbst.
 
 ## Gotchas
