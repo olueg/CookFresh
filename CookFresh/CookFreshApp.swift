@@ -10,6 +10,7 @@ import SwiftData
 
 @main
 struct CookFreshApp: App {
+    @State private var appStore = AppStore()
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             Item.self,
@@ -26,6 +27,7 @@ struct CookFreshApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environment(appStore)
         }
         .modelContainer(sharedModelContainer)
     }
