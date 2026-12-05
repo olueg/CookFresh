@@ -8,55 +8,28 @@
     "development": "en",
     "supported": [
       "Base",
-      "de",
     ],
   },
-  "packages": [
-    {
-      "kind": "remote",
-      "repository": "https://github.com/gonzalezreal/swift-markdown-ui",
-      "version": {
-        "up-to-next-major-version": "2.4.1",
-      },
-    }, {
-      "kind": "remote",
-      "repository": "https://github.com/google/generative-ai-swift",
-      "version": {
-        "up-to-next-major-version": "0.5.6",
-      },
-    },
-  ],
   "files": [
     { "kind": "folder", "path": "CookFresh", "target-membership": [ "CookFresh" ] },
     {
       "kind": "group",
       "name": "Products",
       "children": [
-        { "path": "<PRODUCTS>/CookFresh.app", "id": "EDD6BE7A309E295F00D9DED4", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/CookFresh.app", "id": "ED41B2B330C4BDA2005899A9", "type": "wrapper.application", "index": false },
       ],
     },
   ],
   "targets": [
     {
       "name": "CookFresh",
-      "id": "EDD6BE79309E295F00D9DED4",
+      "id": "ED41B2B230C4BDA2005899A9",
       "product": "Products/CookFresh.app",
       "product-type": "application",
       "build-phases": [
         "compile-sources",
         "frameworks",
         "resources",
-      ],
-      "package-product-members": [
-        {
-          "package": "generative-ai-swift",
-          "product-name": "GoogleGenerativeAI",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "swift-markdown-ui",
-          "product-name": "MarkdownUI",
-          "build-phase": { "build-phase": "frameworks" },
-        },
       ],
       "build-settings": {
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
@@ -66,17 +39,7 @@
         "DEVELOPMENT_TEAM": "XN7B8KDAT2",
         "ENABLE_APP_SANDBOX": "YES",
         "ENABLE_HARDENED_RUNTIME": "YES",
-        "ENABLE_INCOMING_NETWORK_CONNECTIONS": "YES",
-        "ENABLE_OUTGOING_NETWORK_CONNECTIONS": "YES",
         "ENABLE_PREVIEWS": "YES",
-        "ENABLE_RESOURCE_ACCESS_AUDIO_INPUT": "NO",
-        "ENABLE_RESOURCE_ACCESS_BLUETOOTH": "NO",
-        "ENABLE_RESOURCE_ACCESS_CALENDARS": "NO",
-        "ENABLE_RESOURCE_ACCESS_CAMERA": "NO",
-        "ENABLE_RESOURCE_ACCESS_CONTACTS": "NO",
-        "ENABLE_RESOURCE_ACCESS_LOCATION": "NO",
-        "ENABLE_RESOURCE_ACCESS_PRINTING": "YES",
-        "ENABLE_RESOURCE_ACCESS_USB": "NO",
         "ENABLE_USER_SELECTED_FILES": "readonly",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]": "YES",
@@ -170,7 +133,6 @@
     "ONLY_ACTIVE_ARCH[config=Debug]": "YES",
     "SWIFT_ACTIVE_COMPILATION_CONDITIONS[config=Debug]": "DEBUG $(inherited)",
     "SWIFT_COMPILATION_MODE[config=Release]": "wholemodule",
-    "SWIFT_EMIT_LOC_STRINGS": "YES",
     "SWIFT_OPTIMIZATION_LEVEL[config=Debug]": "-Onone",
   },
   "last-upgrade": "27.2",
